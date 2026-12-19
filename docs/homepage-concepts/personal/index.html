@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>WavelyLabs · Логотипы и иллюстрации</title>
+  <style>
+    @font-face {
+      font-family: Inter;
+      font-weight: 100 900;
+      font-display: swap;
+      src: url("inter.woff2") format("woff2");
+    }
+    * { box-sizing: border-box; }
+    body, h1, h2, h3, p { margin: 0; }
+    body { background: #e9ebef; color: white; font: 16px/1.35 Inter, sans-serif; }
+    :focus-visible, label:has(:focus-visible) { outline: 3px solid #6ab6ff; outline-offset: 4px; }
+    a { color: inherit; text-decoration: none; }
+    a:not(.card):hover, summary:hover, .card:hover .domain { text-decoration: underline; text-underline-offset: .2em; }
+    svg { width: .95em; height: .95em; vertical-align: -.06em; }
+    .toolbar { background: white; padding: 10px; display: flex; justify-content: center; gap: 12px; color: #222; }
+    .toolbar div, .toolbar label { border-radius: 10px; display: flex; align-items: center; }
+    .toolbar div { padding: 3px; background: #eef0f3; }
+    .toolbar label { padding: 9px 14px; cursor: pointer; font: 500 14px system-ui, sans-serif; }
+    .toolbar label:has(:checked) { background: white; box-shadow: 0 1px 4px #1f212e24; border-radius: 8px; }
+    .toolbar input { position: absolute; opacity: 0; pointer-events: none; }
+    @media (max-width: 620px) {
+      .toolbar div:last-child { display: none; }
+      .toolbar label { padding: 9px 10px; font-size: 13px; }
+    }
+    .page { background: #050506; min-height: calc(100svh - 64px); }
+    .shell { container-type: inline-size; max-width: 1536px; margin: auto; }
+    body:has(#phone:checked) .page { max-width: 402px; margin: 18px auto; }
+    .content { padding: 0 5.25cqw; }
+    header, nav, footer, footer div, .intro { display: flex; align-items: center; justify-content: space-between; }
+    header, footer { font-size: max(15px, 1.32cqw); letter-spacing: -.025em; }
+    header { min-height: max(75px, 6.65cqw); border-bottom: 1px solid #59595c; }
+    .brand { width: max(50px, 4.25cqw); aspect-ratio: 1; border-radius: 50%; overflow: hidden; }
+    .brand img { display: block; width: 250%; transform: translate(-30%, -22%); }
+    nav, footer div { gap: 3.25cqw; }
+    .contact { padding: .49em 1.25em; border: 1px solid #e2e2e4; border-radius: 3em; }
+    .intro { padding: 3.7cqw 0 3.25cqw; }
+    h1 { font-size: 9.85cqw; font-weight: 710; line-height: 1.1; letter-spacing: -.037em; margin-left: -.035em; }
+    .intro p { width: 29.8cqw; color: #b8b8bd; font-size: 1.87cqw; line-height: 1.3; letter-spacing: -.018em; text-wrap: balance; }
+    .intro strong { display: block; margin-bottom: .25em; font-weight: 540; color: white; font-size: 1.14em; }
+    .intro a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+    h2 { font-size: max(22px, 2.08cqw); font-weight: 560; letter-spacing: -.02em; margin-bottom: 1.8cqw; }
+    .projects { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.4cqw; }
+    article { container-type: inline-size; }
+    .keldura { --color: #4a709b; --light: #94cfff; --art: url("glass.webp"); --radius: 22%; }
+    .threadfold { --color: #ad6c47; --light: #ffc599; --art: url("copper.webp"); --radius: 25%; }
+    .card {
+      position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: start;
+      min-height: 54.6cqw; padding: 8.1cqw 5.4cqw 6.8cqw; overflow: hidden; border-radius: 3.5cqw;
+      background: linear-gradient(105deg, #ffffffb8, #ffffff40 28%, var(--light) 49%, #ffffff3a 95%);
+      transition: transform .2s;
+    }
+    .card::before {
+      content: ""; position: absolute; z-index: -1; inset: 1.5px; border-radius: calc(3.5cqw - 1.5px);
+      background: var(--color) url("brushed.webp") center / 100% 100%;
+      background-blend-mode: luminosity;
+      box-shadow: inset 0 0 0 1px #0003, inset 0 1px 2px #ffffff26;
+    }
+    .card::after {
+      content: ""; position: absolute; z-index: -1; inset: 1px; border-radius: inherit;
+      background: linear-gradient(110deg, #04050c88, #03030b18 80%, transparent);
+    }
+    h3 { display: flex; align-items: center; gap: .3em; font-size: 7.65cqw; font-weight: 650; letter-spacing: -.033em; line-height: 1.1; }
+    h3 img {
+      position: absolute; width: 31%; top: 50%; right: 9%; transform: translateY(-50%); border-radius: var(--radius);
+      box-shadow: 0 0 0 1px #ffffff61, 0 .8cqw 0 #0004, 0 2cqw 4cqw #03031552;
+    }
+    .card p {
+      width: 52%; margin: 3.1cqw 0 5cqw; color: #f1f1f3; letter-spacing: -.013em;
+      font-size: max(14.5px, 3.68cqw); line-height: 1.28;
+    }
+    .domain { margin-top: auto; font-size: max(15px, 3.6cqw); letter-spacing: -.015em; }
+    body:has(#art:checked) .card::before { background: var(--art) center / 100% 100%; }
+    body:has(#art:checked) .card::after { background: linear-gradient(90deg, #02040940, transparent 58%); }
+    body:has(#art:checked) h3 { font-size: 6.85cqw; }
+    body:has(#art:checked) h3 img { position: static; width: 8cqw; transform: none; box-shadow: 0 0 0 1px #ffffff26; }
+    body:has(#art:checked) .card p { width: 47%; }
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      .card:hover { transform: translateY(-4px); }
+    }
+    details { margin: max(22px, 2.27cqw) 0; font-size: max(16px, 1.46cqw); letter-spacing: -.015em; }
+    summary { width: fit-content; cursor: pointer; list-style: none; padding: .35em 0; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; margin-left: .55em; }
+    details[open] summary::after { content: "−"; }
+    .archive { margin-top: 14px; }
+    .archive > * { display: grid; grid-template-columns: 9em auto; gap: 4px 1em; padding: .8em 0; border-top: 1px solid #333; }
+    .archive span { color: #b8b8bd; font-size: .94em; }
+    .archive b { font-weight: 500; }
+    footer { color: #d3d3d7; border-top: 1px solid #505053; padding: max(22px, 1.9cqw) 0 max(28px, 2.2cqw); }
+    @container (max-width: 870px) {
+      .content { padding: 0 4.5cqw; }
+      header { min-height: 73px; }
+      .intro { display: block; padding: 8cqw 0; }
+      .intro p { width: min(100%, 32em); font-size: clamp(18px, 3.6cqw, 23px); margin-top: 4cqw; }
+      h1 { font-size: 15.25cqw; }
+      h2 { margin-bottom: 4cqw; }
+      .projects { grid-template-columns: 1fr; gap: 4cqw; }
+      .archive > * { grid-template-columns: 1fr; }
+    }
+    @container (max-width: 600px) {
+      header, footer { font-size: max(13px, 3.6cqw); }
+      .contact { padding: .5em .87em; }
+      nav { gap: 6cqw; }
+      .jump { display: none; }
+      .intro { padding: 9cqw 0; }
+      .intro p { font-size: max(17px, 4.9cqw); }
+      footer { flex-wrap: wrap; row-gap: 1.4em; }
+      footer div { gap: 6cqw; }
+      .email { order: -1; width: 100%; font-size: 1.13em; }
+    }
+    @container (max-width: 490px) {
+      .card { border-radius: 5cqw; min-height: 59cqw; padding: 7cqw 5.5cqw; }
+      .card::before { border-radius: calc(5cqw - 1.5px); }
+      body:has(#art:checked) .card p { width: 52%; }
+      body:has(#art:checked) .card::before { background-size: 116% 100%; background-position: left; }
+      body:has(#art:checked) h3 { font-size: 7.5cqw; }
+      body:has(#art:checked) h3 img { width: 9cqw; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="toolbar" lang="ru" aria-label="Настройки просмотра">
+    <div role="group" aria-label="Карточки">
+      <label><input type="radio" name="cards" id="marks" checked>Логотипы</label>
+      <label><input type="radio" name="cards" id="art">Логотипы и иллюстрации</label>
+    </div>
+    <div role="group" aria-label="Экран">
+      <label><input type="radio" name="screen" checked>Компьютер</label>
+      <label><input type="radio" name="screen" id="phone">Телефон</label>
+    </div>
+  </aside>
+  <svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+  </svg>
+  <div class="page" id="top">
+    <div class="shell">
+      <div class="content">
+        <header>
+          <a class="brand" href="#top" aria-label="WavelyLabs home"><img src="../../../assets/wavelylabs-logo.webp" alt=""></a>
+          <nav aria-label="Main">
+            <a class="jump" href="#projects">Projects</a>
+            <a href="https://www.linkedin.com/in/yuri-zelikov-8aa9167/" target="_blank" rel="noopener noreferrer">LinkedIn <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="contact" href="mailto:hello@wavelylabs.com">Get in touch <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </nav>
+        </header>
+        <main>
+          <div class="intro">
+            <h1>WavelyLabs</h1>
+            <p><strong>Hi, I’m <a href="https://www.linkedin.com/in/yuri-zelikov-8aa9167/" target="_blank" rel="noopener noreferrer">Yuri Zelikov</a>.</strong>This is my independent AI studio in Tel&nbsp;Aviv.</p>
+          </div>
+          <h2 id="projects">Current projects</h2>
+          <div class="projects">
+            <article class="keldura">
+              <a class="card" href="https://keldura.ai/" target="_blank" rel="noopener noreferrer">
+                <h3><img src="keldura.svg" alt="">Keldura</h3>
+                <p>Search your videos and documents with AI. Get answers with citations.</p>
+                <span class="domain">keldura.ai <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+              </a>
+            </article>
+            <article class="threadfold">
+              <a class="card" href="https://threadfold.ai/" target="_blank" rel="noopener noreferrer">
+                <h3><img src="threadfold.svg" alt="">Threadfold</h3>
+                <p>Branch off any message in an AI chat. Keep the original in view.</p>
+                <span class="domain">threadfold.ai <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+              </a>
+            </article>
+          </div>
+          <details>
+            <summary>Earlier projects</summary>
+            <div class="archive">
+              <a href="https://slideslab.ai/" target="_blank" rel="noopener noreferrer"><b>SlidesLab <svg aria-hidden="true"><use href="#arrow"/></svg></b><span>Generate presentation slides from a prompt.</span></a>
+              <a href="https://tube2web.ai/" target="_blank" rel="noopener noreferrer"><b>Tube2Web <svg aria-hidden="true"><use href="#arrow"/></svg></b><span>Turn a YouTube playlist into a searchable website.</span></a>
+              <p><b>KindChat</b><span>Messaging with AI moderation.</span></p>
+              <p><b>Emosig</b><span>Research into how AI detects emotional cues.</span></p>
+            </div>
+          </details>
+        </main>
+        <footer>
+          <span>© WavelyLabs</span>
+          <a class="email" href="mailto:hello@wavelylabs.com">hello@wavelylabs.com</a>
+          <div><a href="https://wavelylabs.com/privacy">Privacy</a><a href="https://wavelylabs.com/terms">Terms</a></div>
+        </footer>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
