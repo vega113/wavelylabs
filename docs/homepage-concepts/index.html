@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>WavelyLabs · Макеты главной</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #181a22; background: #e9ebef; }
+    button { font: inherit; color: inherit; cursor: pointer; padding: 0; border: 0; background: none; }
+    :focus-visible { outline: 3px solid #2383ff; outline-offset: 3px; }
+    .toolbar {
+      position: sticky; z-index: 1; top: 0; display: grid; align-items: center;
+      grid-template-columns: 1fr auto 1fr; padding: 12px 2.5vw; gap: 10px;
+      background: #fff; border-bottom: 1px solid #dce0e5;
+    }
+    h1 { font-size: 17px; letter-spacing: -.03em; margin: 0; }
+    h1 span { color: #666b78; font-weight: 400; margin-left: 8px; }
+    .switch { display: flex; padding: 3px; gap: 2px; background: #eef0f3; border-radius: 11px; font-size: 14px; }
+    .switch button { flex: auto; padding: 9px 15px; font-weight: 500; border-radius: 8px; }
+    .switch button:hover { background: #e2e5ea; }
+    .switch [aria-pressed="true"] { background: #fff; box-shadow: 0 1px 4px #1f212e24; }
+    #size { justify-self: end; }
+    main { display: flex; align-items: start; justify-content: center; gap: 20px; padding: 24px; }
+    figure { flex: auto; max-width: min(1536px, max(1040px, 150svh - 178px)); margin: 0; }
+    main.phone figure { max-width: 414px; }
+    figcaption { font-weight: 600; margin-bottom: 10px; }
+    .page { position: relative; box-shadow: 0 3px 18px #242a3c15, 0 0 0 1px #3030400a; }
+    img { display: block; width: 100%; height: auto; }
+    .page a, .page button { position: absolute; border-radius: 5px; }
+    .page .card { border-radius: 3% / 6%; scroll-margin-top: 124px; }
+    .page :focus-visible, .page .card:focus { outline: 3px solid #2383ff; outline-offset: -3px; }
+    .page :hover { box-shadow: inset 0 0 0 2px #548dff99; }
+    dialog { width: min(465px, 94vw); background: #fdf7ee; color: #091136; border: 0; padding: 24px; border-radius: 16px; }
+    dialog.metal { color: #fff; background: #101012; border: 1px solid #4b4b4f; }
+    dialog::backdrop { background: #10152380; backdrop-filter: blur(4px); }
+    dialog h2 { font-size: 23px; line-height: 36px; letter-spacing: -.03em; margin: 0 0 12px; }
+    dialog button { float: right; width: 36px; height: 36px; font-size: 25px; border-radius: 50%; background: #87879222; }
+    dialog a, dialog p { display: block; color: inherit; padding: 14px 0; margin: 0; border-top: 1px solid #88889455; text-decoration: none; }
+    dialog a:hover strong { text-decoration: underline; }
+    dialog strong { font-size: 17px; display: block; margin-bottom: 2px; }
+    @media (max-width: 930px) {
+      h1 { display: none; }
+      .toolbar { grid-template-columns: 1fr auto; }
+      #design { justify-self: start; }
+      main { flex-direction: column; align-items: center; padding: 14px; }
+      figure { width: 100%; }
+    }
+    @media (max-width: 550px) {
+      .toolbar { display: flex; flex-direction: column; padding: 6px; gap: 4px; }
+      .switch { width: 100%; max-width: 390px; }
+      .switch button { padding: 8px 6px; }
+      main { padding: 10px 0; }
+      figcaption { margin: 5px 14px 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="toolbar">
+    <h1>WavelyLabs <span>Макеты главной</span></h1>
+    <div id="design" class="switch" role="group" aria-label="Вариант">
+      <button value="wave">А · Волна</button>
+      <button value="metal">Б · Металл</button>
+      <button value="both">Рядом</button>
+    </div>
+    <div id="size" class="switch" role="group" aria-label="Размер экрана">
+      <button value="desktop">Компьютер</button>
+      <button value="mobile">Телефон</button>
+    </div>
+  </header>
+  <main aria-live="polite"></main>
+  <dialog lang="en" aria-labelledby="archive-title">
+    <form method="dialog"><button aria-label="Close" autofocus>×</button></form>
+    <h2 id="archive-title">Earlier projects</h2>
+    <a href="https://slideslab.ai/" target="_blank" rel="noopener noreferrer">
+      <strong>SlidesLab ↗</strong>Generate presentation slides from a prompt.
+    </a>
+    <a href="https://tube2web.ai/" target="_blank" rel="noopener noreferrer">
+      <strong>Tube2Web ↗</strong>Turn a YouTube playlist into a searchable website.
+    </a>
+    <p><strong>KindChat</strong>Messaging with AI moderation.</p>
+    <p><strong>Emosig</strong>Research into how AI detects emotional cues.</p>
+  </dialog>
+  <script>
+    // Interactive review overlays. Rectangles use each mockup's original pixel coordinates.
+    const frames = {
+      wave: {
+        width: 1536, height: 1024,
+        projects: [1004, 10, 120, 54], linkedin: [1146, 10, 145, 54], contact: [1318, 14, 180, 47],
+        keldura: [39, 577, 720, 293], threadfold: [776, 577, 721, 293], archive: [30, 883, 275, 65],
+        email: [646, 958, 245, 60], privacy: [1312, 958, 92, 60], terms: [1420, 958, 88, 60]
+      },
+      metal: {
+        width: 1536, height: 1024,
+        projects: [972, 21, 110, 59], linkedin: [1100, 21, 134, 59], contact: [1266, 27, 190, 49],
+        founder: [1292, 235, 174, 52],
+        keldura: [80, 441, 679, 370], threadfold: [778, 441, 678, 370], archive: [71, 833, 223, 77],
+        email: [609, 937, 258, 68], privacy: [1252, 937, 101, 68], terms: [1376, 937, 94, 68]
+      },
+      'wave-mobile': {
+        width: 897, height: 1752,
+        contact: [605, 0, 280, 83], linkedin: [26, 436, 210, 90],
+        keldura: [33, 922, 830, 283], threadfold: [33, 1228, 830, 287], archive: [22, 1520, 388, 100],
+        email: [22, 1627, 325, 107], privacy: [622, 1655, 141, 95], terms: [770, 1655, 122, 95]
+      },
+      'metal-mobile': {
+        width: 793, height: 1983,
+        linkedin: [284, 30, 188, 94], contact: [485, 30, 283, 94], founder: [441, 439, 261, 83],
+        keldura: [32, 708, 730, 420], threadfold: [32, 1158, 730, 420], archive: [24, 1601, 340, 142],
+        email: [28, 1778, 380, 92], privacy: [486, 1854, 143, 106], terms: [645, 1854, 132, 106]
+      }
+    };
+    const profile = 'https://www.linkedin.com/in/yuri-zelikov-8aa9167/';
+    const email = 'mailto:hello@wavelylabs.com';
+    const targets = {
+      linkedin: ['LinkedIn', profile], founder: ['Yuri Zelikov', profile],
+      contact: ['Get in touch', email], email: ['hello@wavelylabs.com', email],
+      keldura: ['Keldura', 'https://keldura.ai/'], threadfold: ['Threadfold', 'https://threadfold.ai/'],
+      privacy: ['Privacy', 'https://wavelylabs.com/privacy'], terms: ['Terms', 'https://wavelylabs.com/terms']
+    };
+    const labels = { wave: 'А · Волна', metal: 'Б · Металл' };
+    const gallery = document.querySelector('main');
+    const archive = document.querySelector('dialog');
+    const narrow = matchMedia('(max-width: 700px)');
+
+    function preview(name, mobile, compare) {
+      const file = name + (mobile ? '-mobile' : '');
+      const { width, height, ...regions } = frames[file];
+      const figure = document.createElement('figure');
+      const caption = document.createElement('figcaption');
+      caption.textContent = labels[name];
+      caption.hidden = !compare;
+      const page = document.createElement('div');
+      page.className = 'page';
+      page.lang = 'en';
+      const image = new Image(width, height);
+      image.src = file + '.webp';
+      image.alt = name === 'wave'
+        ? 'Hi, I’m Yuri Zelikov. I run WavelyLabs, an independent AI studio in Tel Aviv.'
+        : 'WavelyLabs. An independent AI studio in Tel Aviv, founded by Yuri Zelikov.';
+      page.append(image);
+      for (const [key, [x, y, w, h]] of Object.entries(regions)) {
+        const region = document.createElement(targets[key] ? 'a' : 'button');
+        region.style.cssText = 'left:' + x / width * 100 + '%;top:' + y / height * 100 +
+          '%;width:' + w / width * 100 + '%;height:' + h / height * 100 + '%';
+        if (key === 'archive') {
+          region.setAttribute('aria-label', 'Earlier projects');
+          region.setAttribute('aria-haspopup', 'dialog');
+          region.onclick = () => {
+            archive.className = name;
+            archive.showModal();
+          };
+        } else if (key === 'projects') {
+          region.setAttribute('aria-label', 'Projects');
+          region.onclick = () => {
+            const first = page.querySelector('.card');
+            first.scrollIntoView({ block: 'center' });
+            first.focus({ preventScroll: true });
+          };
+        } else {
+          const [label, url] = targets[key];
+          region.setAttribute('aria-label', label);
+          region.href = url;
+          if (url.startsWith('https:')) {
+            region.target = '_blank';
+            region.rel = 'noopener noreferrer';
+          }
+          if (key === 'keldura' || key === 'threadfold') {
+            region.className = 'card';
+            region.setAttribute('aria-description', key === 'keldura'
+              ? 'Ask questions across videos and documents and jump to the source.'
+              : 'Follow any idea in an AI chat without losing the main thread.');
+          }
+        }
+        page.append(region);
+      }
+      figure.append(caption, page);
+      return figure;
+    }
+
+    // Hash links open a chosen design and format without a server.
+    function show() {
+      const [design, size] = location.hash.slice(1).split('/');
+      const chosen = ['wave', 'metal', 'both'].includes(design) ? design : 'wave';
+      const mobile = size === 'mobile' || (!size && narrow.matches);
+      const compare = chosen === 'both';
+      for (const button of document.querySelectorAll('.switch button')) {
+        const isDesign = button.parentElement.id === 'design';
+        const format = mobile ? 'mobile' : 'desktop';
+        button.setAttribute('aria-pressed', button.value === (isDesign ? chosen : format));
+        button.onclick = () => {
+          location.hash = isDesign ? button.value + '/' + format : chosen + '/' + button.value;
+        };
+      }
+      gallery.classList.toggle('phone', mobile);
+      const designs = compare ? ['wave', 'metal'] : [chosen];
+      gallery.replaceChildren(...designs.map(name => preview(name, mobile, compare)));
+      window.scrollTo(0, 0);
+    }
+    window.addEventListener('hashchange', show);
+    narrow.addEventListener('change', show);
+    show();
+  </script>
+</body>
+</html>
