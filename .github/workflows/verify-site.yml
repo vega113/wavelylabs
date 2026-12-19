@@ -31,4 +31,4 @@ jobs:
           trap 'kill $SERVER_PID' EXIT
           sleep 1
           curl -fsS http://127.0.0.1:8080/index.html | grep -F "WavelyLabs"
-          curl -fsS http://127.0.0.1:8080/index.html | grep -F "AI tools for creators"
+          curl -fsS http://127.0.0.1:8080/index.html | grep -F "Current projects"
