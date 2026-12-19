@@ -1,154 +1,72 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-FILE="index.html"
-[ -f "$FILE" ] || { echo "missing $FILE"; exit 1; }
+fail() {
+  echo "$*" >&2
+  exit 1
+}
 
-required=(
-  "class=\"site-header\""
-  "class=\"brand-logo\" src=\"assets/wavelylabs-logo.webp\""
-  "class=\"brand-name\">WavelyLabs</span>"
-  "class=\"site-nav\""
-  "href=\"/\""
-  "href=\"/about\""
-  "href=\"/privacy\""
-  "href=\"/terms\""
-  "assets/wavelylabs-logo.webp"
-  "assets/wavelylabs-header.webp"
-  "alt=\"WavelyLabs logo\""
-  "alt=\"WavelyLabs brand header featuring the AI product studio.\""
-  "WavelyLabs"
-  "AI tools for creators"
-  "Currently in public beta. Pricing is visible. Billing will be enabled at launch."
-  "SlidesLab"
-  "Generate structured presentation slides using AI."
-  "Structured prompts"
-  "Slide variants"
-  "Export-ready output"
-  "Try SlidesLab"
-  "SlidesLab generation workflow with live multi-variant status."
-  "Tube2Web"
-  "Turn YouTube playlists into searchable AI-powered websites."
-  "Auto-import videos"
-  "AI chat"
-  "Semantic search"
-  "Explore Tube2Web"
-  "Tube2Web generated public site with search and AI chat."
-  "Keldura"
-  "Turn videos, documents, websites, and folders into searchable transcript libraries."
-  "Bulk import and auto-sync"
-  "Cited folder chat"
-  "Telegram and API access"
-  "Try Keldura"
-  "Watch welcome video"
-  "Keldura folder chat with suggested research questions and cited source workflow."
-  "Product Examples"
-  "SlidesLab Examples"
-  "Generation Status (variants view)"
-  "SlidesLab generation workflow with multiple image variants and export options."
-  "Recent Generations Dashboard"
-  "Saved presentations and credit-based generation history."
-  "Pricing Page"
-  "Transparent credit-based pricing model. Currently in public beta."
-  "assets/slideslab-generation-status.webp"
-  "assets/slideslab-recent-generations-dashboard.webp"
-  "assets/slideslab-pricing-page.webp"
-  "Tube2Web Examples"
-  "Import Content Modal"
-  "Tube2Web content import workflow. YouTube channel or playlist ingestion with AI enhancements."
-  "Creator Dashboard (Video Grid View)"
-  "Creator dashboard with imported videos and AI processing status."
-  "Public Generated Site View"
-  "Example AI-powered website generated from a YouTube channel."
-  "Pricing Page (Optional)"
-  "Tube2Web transparent subscription pricing (currently in public beta)."
-  "assets/tube2web-import-content-modal.webp"
-  "assets/tube2web-creator-dashboard-grid.webp"
-  "assets/tube2web-public-generated-site.webp"
-  "assets/tube2web-pricing-page.webp"
-  "Keldura Examples"
-  "Transcription Workspace"
-  "Single-video transcription with generated insights, chat, transcript, and source preview."
-  "Bulk Import Workspace"
-  "Bulk import for YouTube, websites, local files, Google Drive content, and Instagram sources."
-  "Document Library"
-  "Folder library with sorting, file counts, sharing indicators, and chat entry points."
-  "Folder Chat"
-  "Folder-level AI chat with suggested questions across a multi-file research collection."
-  "Telegram Bot Access"
-  "Telegram bot management for bringing folder knowledge into chat workflows."
-  "assets/keldura-transcription.webp"
-  "assets/keldura-import.webp"
-  "assets/keldura-library.webp"
-  "assets/keldura-folder-chat.webp"
-  "assets/keldura-bots.webp"
-  "https://youtu.be/--MvnE1iCzs"
-  "WavelyLabs builds and maintains software products focused on visual communication, content automation, and transcript intelligence."
-  "Primary support:"
-  "Business location and jurisdiction: Tel Aviv, Israel"
-  "Product support aliases:"
-  "hello@wavelylabs.com"
-  "mailto:hello@wavelylabs.com"
-  "&copy; 2026 WavelyLabs"
-  "About"
-  "Privacy Policy"
-  "Terms of Service"
-  "id=\"image-lightbox\""
-  "id=\"lightbox-image\""
-  "id=\"lightbox-close\""
-  "dialog.showModal()"
-  "class=\"zoom-link\" href=\"assets/slideslab-product-hero.webp\""
-  "class=\"zoom-link\" href=\"assets/tube2web-public-generated-site.webp\""
-  "class=\"zoom-link\" href=\"assets/keldura-folder-chat.webp\""
-  "assets/slideslab-product-hero.webp\" alt=\"SlidesLab generation status with multiple slide variants in progress.\" loading=\"eager\" fetchpriority=\"high\" decoding=\"async\" width=\"1440\" height=\"810\""
-  "assets/tube2web-public-generated-site.webp\" alt=\"Public Tube2Web generated site with search, AI chat, and content collections.\" loading=\"lazy\" decoding=\"async\" width=\"1600\" height=\"871\""
-  "assets/keldura-folder-chat.webp\" alt=\"Keldura folder chat screen with cited questions for a demo research library.\" loading=\"lazy\" decoding=\"async\" width=\"1265\" height=\"720\""
-  "class=\"portrait-fit\" src=\"assets/slideslab-recent-generations-dashboard.webp\""
-)
+require_text() {
+  grep -Fq "$2" "$1" || fail "$1 is missing $2"
+}
 
-for text in "${required[@]}"; do
-  grep -Fq "$text" "$FILE" || { echo "missing required text: $text"; exit 1; }
-done
-
-for forbidden in \
-  "Screenshot placeholder: SlidesLab main editor showing generated slide deck with AI prompt panel." \
-  "Screenshot placeholder: Tube2Web dashboard showing playlist import and generated website preview."
-do
-  if grep -Fq "$forbidden" "$FILE"; then
-    echo "forbidden placeholder text still present in products section"
-    exit 1
+for page in index.html about.html privacy.html terms.html; do
+  require_text "$page" 'class="site-header"'
+  require_text "$page" 'class="site-nav"'
+  require_text "$page" 'src="assets/wavelylabs-logo.webp"'
+  require_text "$page" 'https://www.linkedin.com/in/yuri-zelikov-8aa9167/'
+  require_text "$page" 'mailto:hello@wavelylabs.com'
+  require_text "$page" 'href="/about"'
+  require_text "$page" 'href="/privacy"'
+  require_text "$page" 'href="/terms"'
+  require_text "$page" 'href="styles.css?'
+  header=$(sed -n '/<header/,/<\/header>/p' "$page")
+  [[ "$header" == *'#projects">Projects<'* ]] || fail "$page is missing its projects link"
+  if grep -Eiq 'SlidesLab|Tube2Web|Keldura|Threadfold|KindChat|Emosig' <<< "$header"; then
+    fail "$page lists individual projects in the header"
   fi
 done
 
+require_text index.html '<h1>WavelyLabs</h1>'
+require_text index.html 'Yuri Zelikov'
+require_text index.html 'id="projects"'
+require_text index.html 'id="products"'
+require_text index.html '<summary>Earlier projects</summary>'
+require_text index.html 'id="archive"'
+[[ "$(grep -c 'class="card"' index.html)" == 2 ]] || fail "Expected two current projects"
+
+for product in keldura threadfold; do
+  require_text index.html "class=\"card\" href=\"https://$product.ai/\""
+  require_text index.html "src=\"assets/$product.svg\""
+  require_text about.html "href=\"https://$product.ai/\""
+done
+
+archive=$(sed -n '/<details>/,/<\/details>/p' index.html)
+for item in SlidesLab Tube2Web KindChat Emosig https://slideslab.ai/ https://tube2web.ai/; do
+  [[ "$archive" == *"$item"* ]] || fail "Missing earlier project or link: $item"
+done
+if sed '/<details>/,/<\/details>/d' index.html | grep -Ei 'SlidesLab|Tube2Web|KindChat|Emosig'; then
+  fail "Earlier projects must stay in the collapsed archive"
+fi
+if grep -Ei 'billing|pricing|public beta|checkout|lightbox|product examples|wavelylabs-header' index.html about.html; then
+  fail "Obsolete launch or gallery content found"
+fi
+
+require_text about.html 'About WavelyLabs'
+require_text about.html 'https://x.com/wavelylabs'
+require_text about.html 'https://www.linkedin.com/company/wavelylabs/'
+require_text about.html 'href="/#archive"'
+require_text privacy.html 'Data We Collect'
+require_text terms.html 'Limitation of Liability'
 for page in privacy.html terms.html; do
-  [ -f "$page" ] || { echo "missing required legal page: $page"; exit 1; }
+  require_text "$page" 'Last updated: February 12, 2026'
+  require_text "$page" 'SlidesLab, Tube2Web, and Keldura'
 done
 
-[ -f "about.html" ] || { echo "missing required page: about.html"; exit 1; }
-grep -Fq "About WavelyLabs" about.html || { echo "about page missing title"; exit 1; }
-grep -Fq "A software studio focused on applied AI." about.html || { echo "about page missing positioning line"; exit 1; }
-grep -Fq "SlidesLab" about.html || { echo "about page missing SlidesLab section"; exit 1; }
-grep -Fq "Tube2Web" about.html || { echo "about page missing Tube2Web section"; exit 1; }
-grep -Fq "Keldura" about.html || { echo "about page missing Keldura section"; exit 1; }
-grep -Fq "https://keldura.ai/" about.html || { echo "about page missing Keldura link"; exit 1; }
-grep -Fq "KindChat — AI-moderated messaging" about.html || { echo "about page missing KindChat mention"; exit 1; }
-grep -Fq "Emosig — AI-based emotional signal research" about.html || { echo "about page missing Emosig mention"; exit 1; }
-grep -Fq "Founded by Yuri Zelikov" about.html || { echo "about page missing founder line"; exit 1; }
-grep -Fq "https://www.linkedin.com/in/yuri-zelikov-8aa9167/" about.html || { echo "about page missing LinkedIn link"; exit 1; }
-grep -Fq "https://x.com/wavelylabs" about.html || { echo "about page missing X link"; exit 1; }
-grep -Fq "https://www.linkedin.com/company/wavelylabs/about/?viewAsMember=true" about.html || { echo "about page missing company LinkedIn link"; exit 1; }
-
-for page in index.html about.html privacy.html terms.html; do
-  grep -Fq "class=\"site-header\"" "$page" || { echo "missing header in $page"; exit 1; }
-  grep -Fq "class=\"brand-logo\" src=\"assets/wavelylabs-logo.webp\"" "$page" || { echo "missing header logo in $page"; exit 1; }
-  grep -Fq "class=\"site-nav\"" "$page" || { echo "missing header nav in $page"; exit 1; }
+for asset in wavelylabs-logo.webp inter.woff2 Inter-OFL.txt keldura.svg threadfold.svg glass.webp copper.webp; do
+  [[ -s "assets/$asset" ]] || fail "Missing asset: $asset"
 done
-
-grep -Fq "Last updated: February 12, 2026" privacy.html || { echo "privacy page missing last updated date"; exit 1; }
-grep -Fq "Data We Collect" privacy.html || { echo "privacy page missing data policy section"; exit 1; }
-grep -Fq "SlidesLab, Tube2Web, and Keldura" privacy.html || { echo "privacy page missing Keldura operator reference"; exit 1; }
-grep -Fq "Last updated: February 12, 2026" terms.html || { echo "terms page missing last updated date"; exit 1; }
-grep -Fq "Limitation of Liability" terms.html || { echo "terms page missing limitation section"; exit 1; }
-grep -Fq "SlidesLab, Tube2Web, and Keldura" terms.html || { echo "terms page missing Keldura product reference"; exit 1; }
-
+require_text styles.css 'assets/glass.webp'
+require_text styles.css 'assets/copper.webp'
+require_text styles.css 'assets/inter.woff2'
 echo "site content checks passed"

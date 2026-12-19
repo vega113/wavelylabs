@@ -1,26 +1,14 @@
-# Screenshot Assets
+# WavelyLabs assets
 
-Place final screenshots here with exact filenames.
+The homepage uses the original WavelyLabs wave from `wavelylabs-logo.webp`.
+The two product icons are unchanged copies from the product repositories.
 
-## SlidesLab
+| File | Source |
+| --- | --- |
+| `keldura.svg` | `tubescribes/ui/src/assets/logo-icon.svg` |
+| `threadfold.svg` | `threadfold/public/icon.svg` |
 
-- `slideslab-generation-status.webp`
-- `slideslab-recent-generations-dashboard.webp`
-- `slideslab-pricing-page.webp`
+`glass.webp` and `copper.webp` are decorative backgrounds from the approved studio design.
+Inter is served locally with its license in `Inter-OFL.txt`.
 
-## Tube2Web
-
-- `tube2web-import-content-modal.webp`
-- `tube2web-creator-dashboard-grid.webp`
-- `tube2web-public-generated-site.webp`
-- `tube2web-pricing-page.webp`
-
-## Keldura
-
-- `keldura-transcription.webp`
-- `keldura-import.webp`
-- `keldura-library.webp`
-- `keldura-folder-chat.webp`
-- `keldura-bots.webp`
-
-These are rendered in the homepage `Product Examples` section.
+The earlier screenshots and banner are historical assets. The current pages do not load them.

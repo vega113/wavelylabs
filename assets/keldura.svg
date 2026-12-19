@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" fill="none" role="img" aria-label="Keldura">
+  <!-- App tile. 3-stop gradient: ts-violet-400 #7f77dd, ts-violet-600 #534ab7, ts-violet-800 #3c3489. Source cyan #00E5FF. -->
+  <defs>
+    <linearGradient id="keldura-tile" gradientUnits="userSpaceOnUse" x1="12" y1="8" x2="88" y2="92">
+      <stop offset="0" stop-color="#7f77dd"/>
+      <stop offset="0.5" stop-color="#534ab7"/>
+      <stop offset="1" stop-color="#3c3489"/>
+    </linearGradient>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="url(#keldura-tile)"/>
+  <!-- K-Spring mark in 32-unit space, scaled 2x and centered -->
+  <g transform="translate(18 18) scale(2)">
+    <rect x="5.75" y="4.5" width="5.9" height="23" rx="1.95" fill="#ffffff"/>
+    <path fill="#ffffff" d="M15.15 10.35C18.85 7.85 23.1 5.85 26.85 4.85a2.45 2.45 0 0 1 1.95 4.5C25.15 10.15 21.2 11.95 17.55 14.2a2.25 2.25 0 0 1-2.4-3.85Z"/>
+    <path fill="#ffffff" d="M15.15 21.65C18.85 24.15 23.1 26.15 26.85 27.15a2.45 2.45 0 0 0 1.95-4.5C25.15 21.85 21.2 20.05 17.55 17.8a2.25 2.25 0 0 0-2.4 3.85Z"/>
+    <circle cx="13.85" cy="16" r="2.65" fill="#00E5FF"/>
+  </g>
+</svg>

@@ -1,114 +1,57 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>About | WavelyLabs</title>
-  <meta name="description" content="WavelyLabs is an independent software studio focused on applied AI software for communication, content, and knowledge workflows." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@500;600;700&family=Sora:wght@700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20260212-3" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050506">
+  <title>About WavelyLabs | Yuri Zelikov</title>
+  <meta name="description" content="Meet Yuri Zelikov, the developer behind WavelyLabs, and get in touch with the studio.">
+  <link rel="canonical" href="https://wavelylabs.com/about">
+  <link rel="icon" href="assets/wavelylabs-logo.webp">
+  <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=studio-1">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
+  <svg width="0" height="0" class="symbols" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+  </svg>
   <header class="site-header">
-    <a class="brand" href="/" aria-label="WavelyLabs home">
-      <img class="brand-logo" src="assets/wavelylabs-logo.webp" alt="WavelyLabs logo" width="400" height="400" />
-      <span class="brand-lockup">
-        <span class="brand-name">WavelyLabs</span>
-        <span class="brand-subtitle">SlidesLab + Tube2Web + Keldura</span>
-      </span>
-    </a>
-    <nav class="site-nav" aria-label="Primary navigation">
-      <a href="/">Home</a>
-      <a href="/about" aria-current="page">About</a>
-      <a href="/privacy">Privacy</a>
-      <a href="/terms">Terms</a>
+    <a class="brand" href="/" aria-label="WavelyLabs home"><img src="assets/wavelylabs-logo.webp" alt="" width="400" height="400"></a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="jump" href="/#projects">Projects</a>
+      <a href="https://www.linkedin.com/in/yuri-zelikov-8aa9167/" target="_blank" rel="noopener noreferrer">LinkedIn <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="contact" href="mailto:hello@wavelylabs.com">Get in touch <svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </nav>
   </header>
-  <main id="main-content" class="page about-page" tabindex="-1">
-    <section class="hero about-section about-studio-intro" aria-labelledby="about-title">
-      <header class="about-section-header">
-        <h1 id="about-title">About WavelyLabs</h1>
-      </header>
-      <div class="about-section-body">
-        <p class="tagline">A software studio focused on applied AI.</p>
-        <p class="beta-note">WavelyLabs is an independent software studio focused on applied artificial intelligence. We build AI-powered products designed to improve communication, content workflows, knowledge management, and digital interaction.</p>
+
+  <main id="main-content" class="studio" tabindex="-1">
+    <h1>About WavelyLabs</h1>
+    <p class="lead">I’m <a href="https://www.linkedin.com/in/yuri-zelikov-8aa9167/">Yuri Zelikov</a>, a software developer in Tel Aviv. WavelyLabs is my independent AI studio.</p>
+
+    <section>
+      <h2>What I’m building</h2>
+      <div>
+        <p><a href="https://keldura.ai/">Keldura</a> helps you find a specific moment in a video or a passage in a document. Ask a question across your library and follow the citations back to the source.</p>
+        <p><a href="https://threadfold.ai/">Threadfold</a> lets you select a few words in an AI chat and start a conversation about them. The original answer stays in view, and you can fold a finished discussion into a summary.</p>
+        <p><a href="/#archive">Earlier projects</a></p>
       </div>
     </section>
 
-    <section class="about-section about-products" aria-labelledby="products-title">
-      <header class="about-section-header">
-        <h2 id="products-title">Current Products</h2>
-      </header>
-      <div class="about-products-list">
-        <article class="about-item about-product">
-          <h3>SlidesLab</h3>
-          <p>AI-powered slide generation for structured presentations. The product supports multi-variant slide generation, review workflows, and export-ready output including PDF/ZIP flows with transparent credit-based usage.</p>
-          <p><a href="https://slideslab.ai" target="_blank" rel="noopener noreferrer">slideslab.ai</a></p>
-        </article>
-
-        <article class="about-item about-product">
-          <h3>Tube2Web</h3>
-          <p>Turn YouTube channels and playlists into AI-powered websites. The product includes ingestion/import workflows, creator dashboards, transcript and article generation, semantic search, and AI chat experiences for viewers.</p>
-          <p><a href="https://tube2web.ai" target="_blank" rel="noopener noreferrer">tube2web.ai</a></p>
-        </article>
-
-        <article class="about-item about-product">
-          <h3>Keldura</h3>
-          <p>Turn videos, documents, websites, and mixed folders into searchable transcript libraries. The product includes bulk import, playlist and website sync, AI transcription, document extraction, cited folder chat, Telegram bot access, and export/API workflows.</p>
-          <p><a href="https://keldura.ai/" target="_blank" rel="noopener noreferrer">keldura.ai</a></p>
-        </article>
-      </div>
-    </section>
-
-    <section class="about-section about-in-development" aria-labelledby="development-title">
-      <header class="about-section-header">
-        <h2 id="development-title">In Development</h2>
-      </header>
-      <div class="about-section-body">
-        <p>WavelyLabs is also exploring additional AI-driven products:</p>
-        <ul class="feature-list">
-          <li>KindChat — AI-moderated messaging</li>
-          <li>Emosig — AI-based emotional signal research</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="about-section about-legal-entity-support" aria-labelledby="entity-title">
-      <header class="about-section-header">
-        <h2 id="entity-title">Legal Entity & Support</h2>
-      </header>
-      <div class="about-section-body">
-        <p>WavelyLabs is operated by Yuri Zelikov as an independent sole proprietorship in Tel Aviv, Israel.</p>
-        <p>Primary support and compliance contact: <a href="mailto:hello@wavelylabs.com">hello@wavelylabs.com</a></p>
-        <p>Product-specific aliases: <a href="mailto:support@slideslab.ai">support@slideslab.ai</a> (SlidesLab), <a href="mailto:support@tube2web.ai">support@tube2web.ai</a> (Tube2Web), and <a href="mailto:hello@wavelylabs.com">hello@wavelylabs.com</a> (Keldura)</p>
-        <p>Applicable jurisdiction: Tel Aviv, Israel.</p>
-      </div>
-    </section>
-
-    <section class="about-section about-founder legitimacy" aria-labelledby="founder-title">
-      <header class="about-section-header">
-        <h2 id="founder-title">Founder</h2>
-      </header>
-      <div class="about-section-body">
-        <p>Founded by Yuri Zelikov, software developer based in Tel Aviv.</p>
-        <p>LinkedIn: <a href="https://www.linkedin.com/in/yuri-zelikov-8aa9167/" target="_blank" rel="noopener noreferrer">yuri-zelikov-8aa9167</a></p>
-        <p>X: <a href="https://x.com/wavelylabs" target="_blank" rel="noopener noreferrer">@wavelylabs</a></p>
-        <p>WavelyLabs LinkedIn: <a href="https://www.linkedin.com/company/wavelylabs/about/?viewAsMember=true" target="_blank" rel="noopener noreferrer">linkedin.com/company/wavelylabs</a></p>
-        <p>Contact: <a href="mailto:hello@wavelylabs.com">hello@wavelylabs.com</a></p>
+    <section>
+      <h2>Contact</h2>
+      <div>
+        <p>For questions about the studio or help with a project, email <a href="mailto:hello@wavelylabs.com">hello@wavelylabs.com</a>.</p>
+        <p class="networks"><a href="https://www.linkedin.com/company/wavelylabs/">WavelyLabs on LinkedIn</a> <a href="https://x.com/wavelylabs">WavelyLabs on X</a></p>
+        <p class="muted">Yuri Zelikov operates WavelyLabs as a sole proprietorship in Tel Aviv, Israel.</p>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <p>&copy; 2026 WavelyLabs</p>
-    <p class="legal-links">
-      <a href="/">Home</a>
-      <a href="/privacy">Privacy Policy</a>
-      <a href="/terms">Terms of Service</a>
-    </p>
+  <footer>
+    <a href="/about" aria-current="page" aria-label="About WavelyLabs" title="About WavelyLabs">© WavelyLabs</a>
+    <a class="email" href="mailto:hello@wavelylabs.com">hello@wavelylabs.com</a>
+    <div><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
   </footer>
 </body>
 </html>
