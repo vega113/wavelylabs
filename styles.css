@@ -242,7 +242,6 @@ details[open] summary::after { content: "−"; }
   .site-header, footer { font-size: max(13px, 3.6cqw); }
   .contact { padding: .5em .87em; }
   .site-nav { gap: 6cqw; }
-  .jump { display: none; }
   .intro { padding: 9cqw 0; }
   .intro p { font-size: max(17px, 4.9cqw); }
   footer { flex-wrap: wrap; row-gap: 1.4em; }
