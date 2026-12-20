@@ -195,7 +195,8 @@ details[open] summary::after { content: "−"; }
   line-height: 1.08;
   text-wrap: balance;
 }
-.studio .lead { max-width: 38em; font-size: 1.35em; line-height: 1.4; }
+.studio > p { max-width: 65ch; text-wrap: balance; }
+.studio .lead { font-size: 1.35em; line-height: 1.4; }
 .studio p, .legal p { margin-top: 1em; }
 .studio section, .legal-layout {
   display: grid;
