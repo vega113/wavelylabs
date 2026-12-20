@@ -21,7 +21,7 @@ for page in index.html about.html privacy.html terms.html; do
   require_text "$page" 'href="/terms"'
   require_text "$page" 'href="styles.css?'
   header=$(sed -n '/<header/,/<\/header>/p' "$page")
-  [[ "$header" == *'#projects">Projects<'* ]] || fail "$page is missing its projects link"
+  [[ "$header" != *'#projects'* ]] || fail "$page still links to Projects in the header"
   if grep -Eiq 'SlidesLab|Tube2Web|Keldura|Threadfold|KindChat|Emosig' <<< "$header"; then
     fail "$page lists individual projects in the header"
   fi
