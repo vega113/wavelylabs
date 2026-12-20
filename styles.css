@@ -22,7 +22,7 @@ svg { width: .95em; height: .95em; vertical-align: -.06em; }
 .symbols { position: absolute; width: 0; height: 0; }
 :focus-visible { outline: 3px solid #6ab6ff; outline-offset: 4px; }
 :target { scroll-margin-top: 1rem; }
-a:not(.card):hover, summary:hover, .card:hover .domain {
+.site-nav [aria-current="page"], a:not(.card):hover, summary:hover, .card:hover .domain {
   text-decoration: underline;
   text-underline-offset: .2em;
 }
@@ -240,8 +240,10 @@ details[open] summary::after { content: "−"; }
 }
 @container (max-width: 600px) {
   .site-header, footer { font-size: max(13px, 3.6cqw); }
+  .brand { width: min(50px, 13.5cqw); }
+  .site-nav a:not(.contact) { padding-block: .75em; }
   .contact { padding: .5em .87em; }
-  .site-nav { gap: 6cqw; }
+  .site-nav { gap: 4cqw; }
   .intro { padding: 9cqw 0; }
   .intro p { font-size: max(17px, 4.9cqw); }
   footer { flex-wrap: wrap; row-gap: 1.4em; }

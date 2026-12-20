@@ -16,11 +16,11 @@ for page in index.html about.html privacy.html terms.html; do
   require_text "$page" 'src="assets/wavelylabs-logo.webp"'
   require_text "$page" 'https://www.linkedin.com/in/yuri-zelikov-8aa9167/'
   require_text "$page" 'mailto:hello@wavelylabs.com'
-  require_text "$page" 'href="/about"'
   require_text "$page" 'href="/privacy"'
   require_text "$page" 'href="/terms"'
   require_text "$page" 'href="styles.css?'
   header=$(sed -n '/<header/,/<\/header>/p' "$page")
+  grep -Eq '<a href="/about"[^>]*>About</a>' <<< "$header" || fail "$page is missing About in the header"
   [[ "$header" != *'#projects'* ]] || fail "$page still links to Projects in the header"
   if grep -Eiq 'SlidesLab|Tube2Web|Keldura|Threadfold|KindChat|Emosig' <<< "$header"; then
     fail "$page lists individual projects in the header"
@@ -29,6 +29,9 @@ done
 
 require_text index.html '<h1>WavelyLabs</h1>'
 require_text index.html 'Yuri Zelikov'
+if grep -Eiq 'Tel([[:space:]]|&nbsp;|-)+Aviv' index.html about.html; then
+  fail "Keep location details on the legal pages only"
+fi
 require_text index.html 'id="projects"'
 require_text index.html 'id="products"'
 require_text index.html '<summary>Earlier projects</summary>'
