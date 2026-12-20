@@ -37,7 +37,7 @@ require_text index.html 'id="archive"'
 
 for product in keldura threadfold; do
   require_text index.html "class=\"card\" href=\"https://$product.ai/\""
-  require_text index.html "src=\"assets/$product.svg\""
+  grep -Eq "src=\"assets/$product\\.svg(\\?v=[[:alnum:]_-]+)?\"" index.html || fail "Missing $product logo"
   require_text about.html "href=\"https://$product.ai/\""
 done
 
