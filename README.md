@@ -12,7 +12,7 @@ Prepare a clean directory for local preview or deployment. Only the pages and th
 site=$(mktemp -d)
 mkdir "$site/assets"
 cp index.html about.html privacy.html terms.html styles.css "$site/"
-cp assets/{wavelylabs-logo.webp,keldura.svg,threadfold.svg,glass.webp,copper.webp,inter.woff2,Inter-OFL.txt} "$site/assets/"
+cp assets/{wavelylabs-logo.webp,keldura.svg,threadfold-x-header-1500x500.png,inter.woff2,Inter-OFL.txt} "$site/assets/"
 ```
 
 To preview the extensionless page links locally, run `npx wrangler pages dev "$site" --port 8080` and open [localhost](http://localhost:8080/).

@@ -37,9 +37,14 @@ require_text index.html 'id="archive"'
 
 for product in keldura threadfold; do
   require_text index.html "class=\"card\" href=\"https://$product.ai/\""
-  grep -Eq "src=\"assets/$product\\.svg(\\?v=[[:alnum:]_-]+)?\"" index.html || fail "Missing $product logo"
   require_text about.html "href=\"https://$product.ai/\""
 done
+require_text index.html 'src="assets/keldura.svg"'
+require_text index.html 'src="assets/threadfold-x-header-1500x500.png"'
+require_text index.html 'alt="Threadfold"'
+if grep -Eq 'glass\.webp|copper\.webp|threadfold\.svg' index.html styles.css; then
+  fail "Obsolete project illustration or Threadfold tile found"
+fi
 
 archive=$(sed -n '/<details>/,/<\/details>/p' index.html)
 for item in SlidesLab Tube2Web KindChat Emosig https://slideslab.ai/ https://tube2web.ai/; do
@@ -63,10 +68,8 @@ for page in privacy.html terms.html; do
   require_text "$page" 'SlidesLab, Tube2Web, and Keldura'
 done
 
-for asset in wavelylabs-logo.webp inter.woff2 Inter-OFL.txt keldura.svg threadfold.svg glass.webp copper.webp; do
+for asset in wavelylabs-logo.webp inter.woff2 Inter-OFL.txt keldura.svg threadfold-x-header-1500x500.png; do
   [[ -s "assets/$asset" ]] || fail "Missing asset: $asset"
 done
-require_text styles.css 'assets/glass.webp'
-require_text styles.css 'assets/copper.webp'
 require_text styles.css 'assets/inter.woff2'
 echo "site content checks passed"
