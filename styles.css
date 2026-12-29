@@ -244,7 +244,6 @@ details[open] summary::after { content: "−"; }
   .brand { width: min(50px, 13.5cqw); }
   .site-nav a:not(.contact) { padding-block: .75em; }
   .contact { padding: .5em .87em; }
-  .site-nav { gap: 4cqw; }
   .intro { padding: 9cqw 0; }
   .intro p { font-size: max(17px, 4.9cqw); }
   footer { flex-wrap: wrap; row-gap: 1.4em; }
@@ -259,4 +258,8 @@ details[open] summary::after { content: "−"; }
     padding: 6cqw;
   }
   .card h3 { font-size: 7.5cqw; }
+}
+@container (max-width: 440px) {
+  .site-nav a { min-width: 24px; text-align: center; }
+  .site-nav svg { display: none; }
 }

@@ -20,6 +20,7 @@ for page in index.html about.html privacy.html terms.html; do
   require_text "$page" 'href="/terms"'
   require_text "$page" 'href="styles.css?'
   header=$(sed -n '/<header/,/<\/header>/p' "$page")
+  [[ "$header" == *'href="https://x.com/vega113t"'* ]] || fail "$page is missing Yuri’s X profile in the header"
   grep -Eq '<a href="/about"[^>]*>About</a>' <<< "$header" || fail "$page is missing About in the header"
   [[ "$header" != *'#projects'* ]] || fail "$page still links to Projects in the header"
   if grep -Eiq 'SlidesLab|Tube2Web|Keldura|Threadfold|KindChat|Emosig' <<< "$header"; then
@@ -61,6 +62,7 @@ if grep -Ei 'billing|pricing|public beta|checkout|lightbox|product examples|wave
 fi
 
 require_text about.html 'About WavelyLabs'
+require_text about.html 'href="https://x.com/vega113t">Yuri on X</a>'
 require_text about.html 'https://x.com/wavelylabs'
 require_text about.html 'https://www.linkedin.com/company/wavelylabs/'
 require_text about.html 'href="/#archive"'
